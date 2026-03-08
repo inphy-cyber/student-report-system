@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Student Report System</h1>
+            <p>Manage and track student performance</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Add Student Data</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name:</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+
+                    <div id="subjectsContainer">
+                        <div class="subject-pair">
+                            <div class="form-group">
+                                <label>Subject:</label>
+                                <input type="text" class="subject-input" placeholder="Enter subject name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Marks (0-100):</label>
+                                <input type="number" class="marks-input" min="0" max="100" placeholder="Enter marks" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" onclick="addSubjectField()">+ Add More Subjects</button>
+                    <button type="submit" class="btn btn-primary">Submit Student</button>
+                </form>
+                <p id="message" class="message"></p>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="results-header">
+                    <h2>Results</h2>
+                    <button onclick="viewResults()" class="btn btn-success">View Results</button>
+                    <button onclick="resetData()" class="btn btn-danger">Reset All</button>
+                </div>
+
+                <div id="resultsContainer" class="results-container"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
